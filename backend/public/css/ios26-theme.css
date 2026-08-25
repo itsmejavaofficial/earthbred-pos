@@ -1,0 +1,339 @@
+/* ==========================================================================
+   Earthbred POS - Liquid Glass Design System & Responsive Architecture
+   100% Fluid Layout Across Mobile Phones, Tablets, Gadgets & Desktops
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+:root {
+    /* Liquid Glass Font Stack */
+    --ios-font-main: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+    --ios-font-display: 'Outfit', -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+
+    /* Liquid Mesh Canvas */
+    --ios-bg-mesh: radial-gradient(at 0% 0%, rgba(246, 238, 228, 1) 0px, transparent 50%),
+                    radial-gradient(at 100% 0%, rgba(254, 240, 200, 0.75) 0px, transparent 50%),
+                    radial-gradient(at 100% 100%, rgba(252, 222, 140, 0.45) 0px, transparent 50%),
+                    radial-gradient(at 0% 100%, rgba(244, 226, 210, 0.92) 0px, transparent 50%),
+                    #f7f2ed;
+
+    /* Specular Liquid Glass Surfaces */
+    --ios-glass-surface: linear-gradient(135deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.68) 100%);
+    --ios-glass-surface-hover: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.82) 100%);
+    --ios-glass-dark: rgba(24, 18, 14, 0.84);
+    --ios-glass-sidebar: linear-gradient(180deg, rgba(252, 247, 242, 0.85) 0%, rgba(246, 238, 230, 0.76) 100%);
+
+    --ios-blur: blur(32px) saturate(210%);
+    --ios-border-light: 1px solid rgba(255, 255, 255, 0.75);
+    --ios-border-subtle: 1px solid rgba(220, 200, 180, 0.45);
+
+    --ios-shadow-sm: 0 4px 14px rgba(44, 30, 20, 0.04);
+    --ios-shadow-md: 0 14px 36px -10px rgba(44, 30, 20, 0.1), 0 1px 2px rgba(0, 0, 0, 0.04);
+    --ios-shadow-lg: 0 28px 55px -14px rgba(44, 30, 20, 0.18), 0 0 1px rgba(0, 0, 0, 0.1);
+    --ios-shadow-inner: inset 0 1px 1px rgba(255, 255, 255, 0.9);
+
+    /* Liquid Accent Gradients */
+    --ios-accent-primary: #d97706;
+    --ios-accent-gradient: linear-gradient(135deg, #f59e0b 0%, #d97706 60%, #b45309 100%);
+    --ios-accent-glow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 8px 24px rgba(217, 119, 6, 0.38);
+
+    --ios-radius-sm: 14px;
+    --ios-radius-md: 18px;
+    --ios-radius-lg: 24px;
+    --ios-radius-pill: 9999px;
+}
+
+/* Global Canvas Reset */
+body, html {
+    font-family: var(--ios-font-main) !important;
+    background: var(--ios-bg-mesh) !important;
+    background-attachment: fixed !important;
+    color: #261e19 !important;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ==========================================================================
+   Liquid Glass Sidebars (Cashier & Manager Side)
+   ========================================================================== */
+.sidebar, .mgr-sidebar {
+    background: var(--ios-glass-sidebar) !important;
+    backdrop-filter: var(--ios-blur) !important;
+    -webkit-backdrop-filter: var(--ios-blur) !important;
+    border-right: var(--ios-border-light) !important;
+    box-shadow: 4px 0 35px rgba(0, 0, 0, 0.04) !important;
+}
+
+/* Brand Header */
+.logo-main, .mgr-logo-main {
+    font-family: var(--ios-font-display) !important;
+    font-weight: 800 !important;
+    letter-spacing: -0.03em !important;
+    background: var(--ios-accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 1.85rem !important;
+}
+
+/* User Profile Glass Card */
+.user-profile, .mgr-user-profile {
+    background: rgba(255, 255, 255, 0.68) !important;
+    backdrop-filter: blur(14px) !important;
+    border: var(--ios-border-light) !important;
+    border-radius: var(--ios-radius-md) !important;
+    padding: 0.75rem 1rem !important;
+    margin: 0.5rem 1rem 1.25rem 1rem !important;
+    box-shadow: var(--ios-shadow-sm), var(--ios-shadow-inner) !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.75rem !important;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+.user-profile:hover, .mgr-user-profile:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.88) !important;
+}
+
+/* Segmented Liquid Pill Nav Items */
+.menu-item, .mgr-nav-item {
+    border-radius: var(--ios-radius-pill) !important;
+    margin: 0.35rem 0.85rem !important;
+    padding: 0.75rem 1.1rem !important;
+    font-family: var(--ios-font-main) !important;
+    font-weight: 600 !important;
+    font-size: 0.9rem !important;
+    color: #594a40 !important;
+    transition: all 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.75rem !important;
+    border: 1px solid transparent !important;
+    cursor: pointer !important;
+}
+
+.menu-item:hover, .mgr-nav-item:hover {
+    background: rgba(255, 255, 255, 0.72) !important;
+    color: #1c1612 !important;
+    transform: translateX(4px);
+    border-color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.menu-item.active, .mgr-nav-item.active {
+    background: var(--ios-accent-gradient) !important;
+    color: #ffffff !important;
+    box-shadow: var(--ios-accent-glow) !important;
+    font-weight: 700 !important;
+}
+
+.menu-item.active .menu-icon, .mgr-nav-item.active .mgr-nav-icon {
+    color: #ffffff !important;
+}
+
+/* ALWAYS-FUNCTIONAL LIQUID CLOCK OUT BUTTON */
+.clock-out, .mgr-clock-out {
+    margin: 1.25rem 1rem !important;
+    padding: 0.85rem 1.25rem !important;
+    border-radius: var(--ios-radius-pill) !important;
+    background: rgba(239, 68, 68, 0.12) !important;
+    border: 1px solid rgba(239, 68, 68, 0.3) !important;
+    color: #dc2626 !important;
+    font-family: var(--ios-font-display) !important;
+    font-weight: 700 !important;
+    font-size: 0.9rem !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0.6rem !important;
+    cursor: pointer !important;
+    transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+    user-select: none !important;
+}
+
+.clock-out:hover, .mgr-clock-out:hover {
+    background: #dc2626 !important;
+    color: #ffffff !important;
+    box-shadow: 0 8px 24px rgba(220, 38, 38, 0.4) !important;
+    transform: scale(1.025);
+}
+
+.clock-out:active, .mgr-clock-out:active {
+    transform: scale(0.96);
+}
+
+/* ==========================================================================
+   Liquid Glass Header & Order UI Elements
+   ========================================================================== */
+.top-header, .mgr-header, .checkout-header {
+    background: var(--ios-glass-surface) !important;
+    backdrop-filter: var(--ios-blur) !important;
+    -webkit-backdrop-filter: var(--ios-blur) !important;
+    border-bottom: var(--ios-border-light) !important;
+    box-shadow: var(--ios-shadow-sm) !important;
+    padding: 0.9rem 1.75rem !important;
+}
+
+.order-btn, .add-product-btn, .mgr-btn-primary, .save-btn, .login-btn, .add-to-order-btn {
+    background: var(--ios-accent-gradient) !important;
+    color: #ffffff !important;
+    border-radius: var(--ios-radius-pill) !important;
+    font-family: var(--ios-font-display) !important;
+    font-weight: 700 !important;
+    padding: 0.75rem 1.4rem !important;
+    border: none !important;
+    box-shadow: var(--ios-accent-glow) !important;
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease !important;
+    cursor: pointer !important;
+}
+
+.order-btn:hover, .add-product-btn:hover, .mgr-btn-primary:hover, .save-btn:hover, .login-btn:hover, .add-to-order-btn:hover {
+    transform: translateY(-2px) scale(1.025);
+    box-shadow: 0 10px 28px rgba(217, 119, 6, 0.45) !important;
+}
+
+/* Product Modal / Order Customizer Liquid Glass Styling */
+.modal-content {
+    background: rgba(255, 255, 255, 0.88) !important;
+    backdrop-filter: var(--ios-blur) !important;
+    -webkit-backdrop-filter: var(--ios-blur) !important;
+    border: var(--ios-border-light) !important;
+    border-radius: 28px !important;
+    box-shadow: var(--ios-shadow-lg) !important;
+}
+
+.size-btn, .option-chip {
+    border-radius: var(--ios-radius-pill) !important;
+    font-family: var(--ios-font-display) !important;
+    font-weight: 700 !important;
+    transition: all 0.2s ease !important;
+}
+
+.size-btn.active, .option-chip.active {
+    background: var(--ios-accent-gradient) !important;
+    color: #ffffff !important;
+    box-shadow: var(--ios-accent-glow) !important;
+}
+
+/* ==========================================================================
+   Liquid Glass Cards, Product Grid & Tables
+   ========================================================================== */
+.product-card, .mgr-kpi-card, .inv-kpi-card, .summary-card, .mgr-card, .ai-chat-card, .shift-note-card, .queue-column {
+    background: var(--ios-glass-surface) !important;
+    backdrop-filter: var(--ios-blur) !important;
+    -webkit-backdrop-filter: var(--ios-blur) !important;
+    border: var(--ios-border-light) !important;
+    border-radius: var(--ios-radius-lg) !important;
+    padding: 1.35rem !important;
+    box-shadow: var(--ios-shadow-md), var(--ios-shadow-inner) !important;
+    transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease !important;
+}
+
+.product-card:hover, .mgr-kpi-card:hover, .inv-kpi-card:hover, .shift-note-card:hover {
+    transform: translateY(-5px) scale(1.015);
+    background: var(--ios-glass-surface-hover) !important;
+    box-shadow: var(--ios-shadow-lg) !important;
+}
+
+/* Product Grid Responsiveness */
+.product-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) !important;
+    gap: 1.25rem !important;
+}
+
+/* Glass Tables */
+table, .mgr-accounts-table, .inv-table {
+    background: var(--ios-glass-surface) !important;
+    backdrop-filter: var(--ios-blur) !important;
+    border-radius: var(--ios-radius-lg) !important;
+    border: var(--ios-border-light) !important;
+    overflow: hidden !important;
+    box-shadow: var(--ios-shadow-md) !important;
+}
+
+th {
+    background: rgba(245, 237, 228, 0.7) !important;
+    font-family: var(--ios-font-display) !important;
+    font-weight: 700 !important;
+    color: #6b5a4e !important;
+    text-transform: uppercase !important;
+    font-size: 0.8rem !important;
+    letter-spacing: 0.06em !important;
+}
+
+/* Glass Inputs & Controls */
+input[type="text"], input[type="email"], input[type="password"], input[type="number"], select, textarea {
+    background: rgba(255, 255, 255, 0.75) !important;
+    border: 1.5px solid rgba(210, 195, 180, 0.5) !important;
+    border-radius: var(--ios-radius-sm) !important;
+    padding: 0.85rem 1.1rem !important;
+    font-family: var(--ios-font-main) !important;
+    font-size: 0.95rem !important;
+    color: #1c1612 !important;
+    transition: all 0.2s ease !important;
+    outline: none !important;
+}
+
+input:focus, select:focus, textarea:focus {
+    background: #ffffff !important;
+    border-color: var(--ios-accent-primary) !important;
+    box-shadow: 0 0 0 4px rgba(217, 119, 6, 0.16) !important;
+}
+
+/* ==========================================================================
+   GLOBAL RESPONSIVE MEDIA QUERIES (Phone, Tablet & Gadget Flexibility)
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .app-container, .mgr-app {
+        flex-direction: column !important;
+    }
+
+    .sidebar, .mgr-sidebar {
+        width: 100% !important;
+        border-right: none !important;
+        border-bottom: var(--ios-border-light) !important;
+        padding-bottom: 0.75rem !important;
+    }
+
+    .menu-list, .mgr-nav-list {
+        display: flex !important;
+        overflow-x: auto !important;
+        padding-bottom: 0.5rem !important;
+        gap: 0.25rem !important;
+    }
+
+    .menu-item, .mgr-nav-item {
+        white-space: nowrap !important;
+        margin: 0.2rem 0.35rem !important;
+        padding: 0.6rem 1rem !important;
+    }
+
+    .clock-out, .mgr-clock-out {
+        margin: 0.5rem 1rem !important;
+    }
+}
+
+@media (max-width: 680px) {
+    .product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)) !important;
+        gap: 0.85rem !important;
+    }
+
+    .product-card {
+        padding: 0.85rem !important;
+        border-radius: 18px !important;
+    }
+
+    .product-name {
+        font-size: 0.9rem !important;
+    }
+
+    .top-header, .mgr-header {
+        padding: 0.75rem 1rem !important;
+    }
+
+    .modal-content {
+        width: 94vw !important;
+        padding: 1.25rem !important;
+    }
+}
